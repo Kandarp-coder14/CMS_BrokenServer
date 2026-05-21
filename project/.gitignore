@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+config.env
+*.log
+.DS_Store
+
+# fake "disks" and "uploads" produced by the scenarios
+src/ops/01-disk-full/fake-disk/
+src/cms/uploads/
+src/cms/downloads/

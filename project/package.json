@@ -1,0 +1,44 @@
+{
+  "name": "cms-troubleshooting-project",
+  "version": "0.1.0",
+  "description": "Mini CMS in TypeScript + 7 troubleshooting/security scenarios",
+  "private": true,
+  "scripts": {
+    "start": "ts-node src/cms/server.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+
+    "ops:disk:break": "ts-node src/ops/01-disk-full/break.ts",
+    "ops:disk:detect": "ts-node src/ops/01-disk-full/detect.ts",
+    "ops:disk:fix": "ts-node src/ops/01-disk-full/fix.ts",
+
+    "ops:memory:leak": "node --max-old-space-size=128 -r ts-node/register src/ops/02-memory-exhaustion/leak.ts",
+    "ops:memory:fixed": "node --max-old-space-size=128 -r ts-node/register src/ops/02-memory-exhaustion/fixed.ts",
+
+    "ops:crash:break": "ts-node src/ops/03-crash-loop/break.ts",
+    "ops:crash:fix": "ts-node src/ops/03-crash-loop/fix.ts",
+
+    "sec:injection:demo": "ts-node src/security/01-query-injection/demo.ts",
+    "sec:env:demo": "ts-node src/security/02-exposed-env/demo.ts",
+    "sec:env:probe": "ts-node src/security/02-exposed-env/probe.ts",
+    "sec:upload:demo": "ts-node src/security/03-file-upload/demo.ts",
+    "sec:traversal:demo": "ts-node src/security/04-directory-traversal/demo.ts"
+  },
+  "author": "Abhijeet",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^4.17.21",
+    "@types/express-session": "^1.17.10",
+    "@types/multer": "^1.4.11",
+    "@types/node": "^20.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.2"
+  }
+}

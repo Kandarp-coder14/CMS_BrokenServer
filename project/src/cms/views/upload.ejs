@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload media</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Upload media</h2>
+        <% if (message) { %><p><%= message %></p><% } %>
+        <form method="POST" action="/upload" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button type="submit">Upload</button>
+        </form>
+        <p>Allowed: jpg, png, gif, pdf. Max 5MB.</p>
+        <p><a href="/">Home</a></p>
+    </div>
+</body>
+</html>

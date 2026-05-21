@@ -1,0 +1,16 @@
+<!--
+This file represents the kind of payload an attacker would upload
+through a vulnerable endpoint. Kept here purely as a teaching example.
+Do not deploy this anywhere.
+-->
+<!DOCTYPE html>
+<html>
+<head><title>pwned</title></head>
+<body>
+<h1>If you can see this on the target's domain, the upload was unrestricted.</h1>
+<script>
+// in a real attack this would steal cookies, keylog, drop a webshell, etc.
+document.body.append('attacker JS ran in your origin');
+</script>
+</body>
+</html>

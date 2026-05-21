@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Articles</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Articles</h2>
+        <p><a href="/articles/new">+ New article</a> | <a href="/">Home</a></p>
+        <% if (articles.length === 0) { %>
+            <p>No articles yet.</p>
+        <% } else { %>
+            <ul>
+                <% articles.forEach(function(a) { %>
+                    <li><b><%= a.title %></b> <small>(<%= a.createdAt.toISOString().slice(0, 19).replace('T', ' ') %>)</small></li>
+                <% }); %>
+            </ul>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini CMS</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mini CMS</h1>
+        <p>Mini content management system used for the troubleshooting and security project.</p>
+
+        <% if (user) { %>
+            <p>Logged in as <b><%= user.username %></b> (<%= user.role %>)</p>
+            <p><a href="/articles">Articles</a> | <a href="/upload">Upload</a> | <a href="/logout">Logout</a></p>
+        <% } else { %>
+            <p><a href="/login">Login</a></p>
+        <% } %>
+    </div>
+</body>
+</html>
